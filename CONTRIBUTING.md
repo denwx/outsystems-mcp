@@ -143,6 +143,7 @@ Apart from the Beta skills' scripts, the shipped content has no automated test s
 5. The Caveats bullet that states what a `context_graph` match proves (an import or a reference, not a use) and routes the search for the apps that import or reference an entity to `context_search`. `.github/tests/skill-graph-root-list.test.sh` checks it in all five skill docs and holds it byte-identical across them. It also checks that no skill doc names `graph_root_not_found` or the phrase "apps that use an entity".
 6. The plugin version. `.github/tests/plugin-version-lockstep.test.sh` checks it in every file that carries it.
 7. The Claude plugin folder's size. `.github/tests/claude-plugin-size.test.sh` checks that the files Git tracks under `claude/` hold at most 500 KiB of text other than images, the Claude plugin directory's limit, and tests that count on scratch folders.
+8. The changelog. `.github/tests/changelog-version.test.sh` checks that the first entry of `CHANGELOG.md` names the plugin version (see "Versioning and Releases").
 
 Run `run.sh` when you touch that workflow, a skill doc, the README, or a file that carries the plugin version. No CI runs `run.sh` itself. `.github/workflows/skills-tests.yml` runs `skill-platform-check.test.sh` on its own, on pull requests that touch the skill docs, the README or that suite. The `plugin-version.yml` workflow runs the plugin version check and the size check on every pull request (see "Versioning and Releases").
 
@@ -291,7 +292,7 @@ This section is the one list of the files that carry the plugin version. The ver
 - `kiro/outsystems/skills/outsystems/SKILL.md` → setup step 4
 - `README.md` → Step 2 of the Kiro Chat recipe and Step 2 of the Cursor CLI prompt
 
-The Claude plugin sends no header: it declares no server (see AGENTS.md, "The Claude plugin declares no MCP server"), and a literal value on the server's registration would change at each release, so Claude Code would ask every user to sign in again. The bump commit edits only the files in this list.
+The Claude plugin sends no header: it declares no server (see AGENTS.md, "The Claude plugin declares no MCP server"), and a literal value on the server's registration would change at each release, so Claude Code would ask every user to sign in again. The bump commit edits only the files in this list, plus its entry in `CHANGELOG.md` (below).
 
 The Claude plugin, the Copilot recipes and the other copied-file recipes do not send the header. The value means a different thing on each harness:
 - Kiro reports the version of the last setup or refresh. Its default engine sends the GET request on `/mcp` and the sign-in discovery requests without the header. Its POST requests carry it.
@@ -314,6 +315,8 @@ Versioning follows [Semantic Versioning](https://semver.org/):
 - **MAJOR** — breaking change to install instructions, file layout, or required harness version. 2.0.0 is one: the Claude plugin stopped declaring the MCP server, so each Claude Code user registers it with `claude mcp add`, and `outsystems-design-to-app` moved to a Claude plugin of its own.
 - **MINOR** — new skill content, new workflows documented, new install path for an additional harness. An install-recipe change whose previous configuration keeps working is MINOR too (0.20.0 moved Claude Code from `claude mcp add` to the plugin's `tenant_hostname` option; entries written by the old recipe still load).
 - **PATCH** — fixes and clarifications that don't change how a user installs or invokes the integration.
+
+**Changelog.** Each bump adds an entry at the top of `CHANGELOG.md`, in the bump commit: a `## X.Y.Z - YYYY-MM-DD` heading and a few bullets that tell a user what changed for them, which agents it applies to when not all, and what they have to do, if anything. Lead a bullet with **Breaking**, New, Changed, Fixed or Docs. Write it for the people who install the plugin, as the rest of this public repository is written: no internal names, hosts or tickets. `.github/tests/changelog-version.test.sh` fails when the first heading does not name the version in `claude/.claude-plugin/plugin.json`, and the `plugin-version.yml` workflow runs it on every pull request. The `legacy-modernization` plugin keeps its own version and is not in this file.
 
 There is no automated release pipeline yet. After the version-bump commit lands on `main`, users pick up the change on their next `claude plugin install` or Claude Code auto-update, Claude Desktop plugin install or reinstall, Cursor Team Marketplace refresh, or Kiro Power re-fetch. Cursor and Kiro users then also run the refresh prompt in README.md, so that the plugin version header in their MCP config matches the new version.
 

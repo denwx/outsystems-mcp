@@ -29,6 +29,9 @@ jobs:
       - name: Check that claude/ stays within the plugin directory's text limit
         run: bash .github/tests/claude-plugin-size.test.sh
 
+      - name: Check that CHANGELOG.md has an entry for the plugin version
+        run: bash .github/tests/changelog-version.test.sh
+
   plugin-version-bump:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
