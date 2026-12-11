@@ -6,6 +6,12 @@ The OutSystems MCP server runs on your tenant and OutSystems updates it there; t
 
 Each entry names the agents it applies to when it does not apply to all of them.
 
+## 2.2.0 - 2026-12-11
+
+- New: ask your agent what's new in the OutSystems plugin, or what a version changed, and it answers from the release notes that now ship with the skill (on Copilot and other copied-file recipes, from this changelog on GitHub). Right after it sets up the server on your machine, it also gives the installed version's highlights in a few lines.
+- New (Claude Code): the `/outsystems-whats-new` slash command shows the release notes of the installed version, of a version you name, or of every recent version.
+- Docs: this changelog, which lists each release from 1.0.0 on.
+
 ## 2.1.0 - 2026-12-10
 
 - New: the agent can release a published revision of an app or library, tagging it with a version and, on request, release notes. It suggests the next version and asks you to confirm it first. A release publishes and deploys nothing.
