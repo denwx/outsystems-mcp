@@ -42,9 +42,11 @@ claude/                   # The Claude plugin folder: what `claude plugin instal
     status-watcher.md     # Fresh-context poller for long-running operations, shipped by the Claude plugin
   commands/
     outsystems-feedback.md  # Slash command shipped by the Claude plugin
+    outsystems-whats-new.md # Slash command: the release notes in whats-new.md
   skills/
     outsystems/
       SKILL.md            # Agent-facing skill loaded by the Claude Code plugin (and Claude Desktop via the same plugin)
+      whats-new.md        # The latest CHANGELOG.md entries, shipped with the skill (copies in cursor/ and kiro/)
     outsystems-tenant-architecture/   # Beta skill: SKILL.md, agents/openai.yaml (no script; its page is viewer/outsystems-tenant-architecture/)
     outsystems-app-architecture/      # Beta skill, same layout (its page is viewer/outsystems-app-architecture/)
     outsystems-dependency-impact/     # Beta skill, same layout (its page is viewer/outsystems-dependency-impact/)
@@ -143,7 +145,7 @@ Apart from the Beta skills' scripts, the shipped content has no automated test s
 5. The Caveats bullet that states what a `context_graph` match proves (an import or a reference, not a use) and routes the search for the apps that import or reference an entity to `context_search`. `.github/tests/skill-graph-root-list.test.sh` checks it in all five skill docs and holds it byte-identical across them. It also checks that no skill doc names `graph_root_not_found` or the phrase "apps that use an entity".
 6. The plugin version. `.github/tests/plugin-version-lockstep.test.sh` checks it in every file that carries it.
 7. The Claude plugin folder's size. `.github/tests/claude-plugin-size.test.sh` checks that the files Git tracks under `claude/` hold at most 500 KiB of text other than images, the Claude plugin directory's limit, and tests that count on scratch folders.
-8. The changelog. `.github/tests/changelog-version.test.sh` checks that the first entry of `CHANGELOG.md` names the plugin version (see "Versioning and Releases").
+8. The release notes. `.github/tests/release-notes.test.sh` checks that the first entry of `CHANGELOG.md` names the plugin version, that the three copies of `whats-new.md` match each other and the top of `CHANGELOG.md`, and that the "What's new" Rules bullet is byte-identical in the five skill docs (see "Versioning and Releases").
 
 Run `run.sh` when you touch that workflow, a skill doc, the README, or a file that carries the plugin version. No CI runs `run.sh` itself. `.github/workflows/skills-tests.yml` runs `skill-platform-check.test.sh` on its own, on pull requests that touch the skill docs, the README or that suite. The `plugin-version.yml` workflow runs the plugin version check and the size check on every pull request (see "Versioning and Releases").
 
@@ -292,7 +294,7 @@ This section is the one list of the files that carry the plugin version. The ver
 - `kiro/outsystems/skills/outsystems/SKILL.md` → setup step 4
 - `README.md` → Step 2 of the Kiro Chat recipe and Step 2 of the Cursor CLI prompt
 
-The Claude plugin sends no header: it declares no server (see AGENTS.md, "The Claude plugin declares no MCP server"), and a literal value on the server's registration would change at each release, so Claude Code would ask every user to sign in again. The bump commit edits only the files in this list, plus its entry in `CHANGELOG.md` (below).
+The Claude plugin sends no header: it declares no server (see AGENTS.md, "The Claude plugin declares no MCP server"), and a literal value on the server's registration would change at each release, so Claude Code would ask every user to sign in again. The bump commit edits only the files in this list, plus its release notes in `CHANGELOG.md` and the three `whats-new.md` copies (below).
 
 The Claude plugin, the Copilot recipes and the other copied-file recipes do not send the header. The value means a different thing on each harness:
 - Kiro reports the version of the last setup or refresh. Its default engine sends the GET request on `/mcp` and the sign-in discovery requests without the header. Its POST requests carry it.
@@ -316,7 +318,9 @@ Versioning follows [Semantic Versioning](https://semver.org/):
 - **MINOR** — new skill content, new workflows documented, new install path for an additional harness. An install-recipe change whose previous configuration keeps working is MINOR too (0.20.0 moved Claude Code from `claude mcp add` to the plugin's `tenant_hostname` option; entries written by the old recipe still load).
 - **PATCH** — fixes and clarifications that don't change how a user installs or invokes the integration.
 
-**Changelog.** Each bump adds an entry at the top of `CHANGELOG.md`, in the bump commit: a `## X.Y.Z - YYYY-MM-DD` heading and a few bullets that tell a user what changed for them, which agents it applies to when not all, and what they have to do, if anything. Lead a bullet with **Breaking**, New, Changed, Fixed or Docs. Write it for the people who install the plugin, as the rest of this public repository is written: no internal names, hosts or tickets. `.github/tests/changelog-version.test.sh` fails when the first heading does not name the version in `claude/.claude-plugin/plugin.json`, and the `plugin-version.yml` workflow runs it on every pull request. The `legacy-modernization` plugin keeps its own version and is not in this file.
+**Changelog.** Each bump adds an entry at the top of `CHANGELOG.md`, in the bump commit: a `## X.Y.Z - YYYY-MM-DD` heading and a few bullets that tell a user what changed for them, which agents it applies to when not all, and what they have to do, if anything. Lead a bullet with **Breaking**, New, Changed, Fixed or Docs. Write it for the people who install the plugin, as the rest of this public repository is written: no internal names, hosts or tickets. Write links as full `https://` addresses, because the entry is also read outside this repository.
+
+The same commit copies the entry to the top of `claude/skills/outsystems/whats-new.md` and drops the oldest entry there once it holds more than five, then copies that file over `cursor/skills/outsystems/whats-new.md` and `kiro/outsystems/skills/outsystems/whats-new.md`. That file is what each plugin ships, so it holds the notes of the version it installs: the "What's new comes from the release notes" Rules bullet in the five skill docs and the `/outsystems-whats-new` command read it. `.github/tests/release-notes.test.sh` fails when the first heading of `CHANGELOG.md` does not name the version in `claude/.claude-plugin/plugin.json`, when a `whats-new.md` entry differs from the same entry of `CHANGELOG.md` or the three copies differ, and when that Rules bullet is not byte-identical in the five skill docs. The `plugin-version.yml` workflow runs it on every pull request. The `legacy-modernization` plugin keeps its own version and is not in this file.
 
 There is no automated release pipeline yet. After the version-bump commit lands on `main`, users pick up the change on their next `claude plugin install` or Claude Code auto-update, Claude Desktop plugin install or reinstall, Cursor Team Marketplace refresh, or Kiro Power re-fetch. Cursor and Kiro users then also run the refresh prompt in README.md, so that the plugin version header in their MCP config matches the new version.
 

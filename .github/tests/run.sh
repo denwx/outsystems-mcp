@@ -6,7 +6,7 @@
 # withheld-graph caveat and root-list caveat one suite each checks.
 # `skills-tests.yml` runs one suite on its own: skill-platform-check.test.sh.
 # `plugin-version.yml` runs plugin-version-lockstep.test.sh,
-# claude-plugin-size.test.sh and changelog-version.test.sh on every pull
+# claude-plugin-size.test.sh and release-notes.test.sh on every pull
 # request and on every push to `main`, and plugin-version-bump.test.sh on
 # every pull request.
 #

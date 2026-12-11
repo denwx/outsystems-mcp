@@ -15,7 +15,7 @@ Each entry names the agents it applies to when it does not apply to all of them.
 
 ## 2.0.0 - 2026-12-09
 
-- **Breaking (Claude Code):** the plugin no longer declares the MCP server. After the update, `claude mcp list` no longer shows `plugin:outsystems:outsystems`. Register the server once with `claude mcp add -s user --transport http outsystems https://<my-tenant>/mcp` and restart Claude Code; the skill offers to do this on your next OutSystems request. See "Upgrading from a version before 2.0.0" in [README.md](README.md#install---claude-code).
+- **Breaking (Claude Code):** the plugin no longer declares the MCP server. After the update, `claude mcp list` no longer shows `plugin:outsystems:outsystems`. Register the server once with `claude mcp add -s user --transport http outsystems https://<my-tenant>/mcp` and restart Claude Code; the skill offers to do this on your next OutSystems request. See "Upgrading from a version before 2.0.0" in [README.md](https://github.com/OutSystems/outsystems-mcp#install---claude-code).
 - **Breaking (Claude Code):** the tools are named `mcp__outsystems__<tool>` again. Rename any permission rules or hooks you wrote against `mcp__plugin_outsystems_outsystems__<tool>`.
 - **Breaking (Claude Code, Claude Desktop):** Design to App is now a plugin of its own. To keep building apps from a design, run `claude plugin install outsystems-design-to-app@outsystems`. Cursor and Kiro still ship it inside the `outsystems` plugin.
 - Why: the Claude plugin directory does not accept a server URL built from a plugin option, and it limits how much text a plugin may hold.
@@ -52,7 +52,7 @@ Each entry names the agents it applies to when it does not apply to all of them.
 
 ## 1.11.0 - 2026-10-29
 
-- New: the plugin sends its version to the MCP server in a request header, so OutSystems can see which versions are in use (Cursor and Kiro; Claude Code until 1.13.0). Cursor and Kiro users refresh the header after each update with the prompt in [README.md](README.md).
+- New: the plugin sends its version to the MCP server in a request header, so OutSystems can see which versions are in use (Cursor and Kiro; Claude Code until 1.13.0). Cursor and Kiro users refresh the header after each update with the prompt in [README.md](https://github.com/OutSystems/outsystems-mcp).
 - Docs: the README covers auto-update, the Claude Desktop update path and the managed-settings path for admins.
 
 ## 1.10.0 - 2026-10-26

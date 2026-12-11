@@ -30,7 +30,7 @@ jobs:
         run: bash .github/tests/claude-plugin-size.test.sh
 
       - name: Check that CHANGELOG.md has an entry for the plugin version
-        run: bash .github/tests/changelog-version.test.sh
+        run: bash .github/tests/release-notes.test.sh
 
   plugin-version-bump:
     if: github.event_name == 'pull_request'

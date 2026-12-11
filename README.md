@@ -2,7 +2,7 @@
 
 Distribution repo for the OutSystems MCP. To install, paste the matching prompt below into your AI assistant.
 
-Every harness section below sets up two artifacts and says how to keep the skill current. Your agent needs both: the MCP server without the skill gives it every tool and none of the rules, the confirm-before-destructive rule included, and the skill without the MCP server leaves it nothing to call. Some hosts deliver both in one step; the section says so when that is the case. The latest published skill is the one on the `main` branch of this repo; there are no release notes, so the [commit history](https://github.com/OutSystems/outsystems-mcp/commits/main) is where changes show up.
+Every harness section below sets up two artifacts and says how to keep the skill current. Your agent needs both: the MCP server without the skill gives it every tool and none of the rules, the confirm-before-destructive rule included, and the skill without the MCP server leaves it nothing to call. Some hosts deliver both in one step; the section says so when that is the case. The latest published skill is the one on the `main` branch of this repo. [CHANGELOG.md](CHANGELOG.md) lists what each release changed. To read it from your agent, ask "what's new in the OutSystems plugin?"; it answers from the release notes that ship with the skill, or from this changelog on hosts that ship none. In Claude Code you can also type `/outsystems-whats-new`.
 
 - **Skill**: the document that tells the agent how to work with OutSystems: confirm before changing tenant state, poll long-running operations until they finish, decide retries from the error category, prefer the asset key over names. It changes with new releases, so each section carries an **Update** step. Some hosts wrap it in a plugin or a Power.
 - **MCP server**: the OutSystems endpoint at `https://<my-tenant>/mcp`, which exposes the tools and signs you in to your tenant. OutSystems hosts it and updates it on the tenant side. Your harness stores its URL and, for Cursor and the Kiro Power, a header with the plugin version. Claude Code sends no version header. If you reach the server through the `mcp-remote` local proxy, as the Claude Desktop install does, keep `mcp-remote` at the exact version 0.14.3 the install pins (see [Install - Claude Desktop](#install---claude-desktop)).
@@ -37,6 +37,8 @@ To update automatically, open `/plugin`, go to **Marketplaces**, select `outsyst
 The tools are named `mcp__outsystems__<tool>` again, so rename any permission rules or hooks you wrote against `mcp__plugin_outsystems_outsystems__<tool>`.
 
 After install, you can also type `/outsystems-feedback <message>` in Claude Code to send feedback about the agent experience so the maintainers can act on it. The slash command is Claude-Code-only (and uses the `outsystems-` prefix so it doesn't collide with Claude Code's built-in `/feedback`, which routes to Anthropic's issue tracker); on other harnesses, ask the agent in plain language ("send a thumbs-up about the OutSystems agent") and it will invoke the underlying feedback tool.
+
+Type `/outsystems-whats-new` to see the release notes of the installed version, `/outsystems-whats-new 2.0.0` for one version, or `/outsystems-whats-new all` for every recent one. It reads the notes the plugin ships and calls no OutSystems tool.
 
 ## Install - Claude Desktop
 
